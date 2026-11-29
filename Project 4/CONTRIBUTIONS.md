@@ -13,9 +13,9 @@ Main.java (Test Driver ) - Luis
 
 MonopolySimulation.java - Mori
 
-Dice - Mori 
+Dice.java - Mori 
 
-JailStrategy (enum) (might need to change later) - Luis & Mori
+JailStrategy.java (enum) (might need to change later) - Luis & Mori
 
 BroadSquare.java - Jake
 
