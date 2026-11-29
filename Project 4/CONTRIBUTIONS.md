@@ -29,7 +29,7 @@ Part 3 – Two Jail-Exit Strategies - Luis & Mori
 
 Part 4 – Batch Simulation and Data Collection - Luis 
 
-Part 5 – Comparative Output / Run Summary - Luis & Mori
+Part 5 – Comparative Output / Run Summary - Luis 
 
 ## Verification Testing 
 Verification Plan - Jake
