@@ -147,9 +147,8 @@ Maximum length: 10 minutes.
 
 # 4. Out-of-Scope (What the Project Will NOT Do)
 This project will focus exclusively on board movement, 
-Chance and Community Chest card behaviors, and jail rules, while excluding money tracking, property purchases, 
-and rent payments from the original Monopoly game.
-
+Chance and Community Chest card behaviors, and jail rules, while excluding money tracking, property purchases, rent payments, 
+and player-versus-player strategy from the original Monopoly game.
 # 5. Deliverables
 
 ## Team code:
