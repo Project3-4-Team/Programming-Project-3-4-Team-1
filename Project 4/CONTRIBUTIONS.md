@@ -2,14 +2,14 @@
 
 * Moriancumer Hurtado - Communications Lead 
 
-* Jacob Gorham
+* Jacob Gorham - Verification Lead
 
-* Mubarak Alrashdi
+* Mubarak Alrashdi - Verification Lead
 
-* Luis Agramonte Peralta
+* Luis Agramonte Peralta - Implementation Lead
 
 ## Code Assignments
-Main.java (Test Driver ) - Luis
+Main.java (Test Driver) - Luis
 
 MonopolySimulation.java - Mori
 
@@ -33,6 +33,7 @@ Part 5 – Comparative Output / Run Summary - Luis
 
 ## Verification Testing 
 Verification Plan - Jake
+
 Verification Tests - Jake and Mubarak
 
 
@@ -45,6 +46,12 @@ Project 4/Docs/proj_4_scope.md created by Mori 11/28/26
 Project 4/README.md started by Mori 11/28/26
 
 CONTRIBUTIONS.MD started by Mori 11/28/26
+
+Project 4/Docs/cs2430_proj_4_projectplan.xlsx uploaded by Mori
+
+Verification Plan (found in Docs/cs2430_proj_4_projectplan.xlsx) created by Jake 
+
+
 
 
 
