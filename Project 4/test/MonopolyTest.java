@@ -4,7 +4,7 @@
  *               Luis Agramonte Peralta
  * Course: CS 2430-502, Fall 2026
  * Project: Programming Project 4
- * Primary Author: Jacob Gorham
+ *
  */
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
