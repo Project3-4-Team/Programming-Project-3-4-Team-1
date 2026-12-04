@@ -1,0 +1,24 @@
+/** 
+ * Defines the strategies a player can use to exit Jail in the Monopoly simulation
+ * 
+ * Team Name: Team 1
+ * Team Members: Moriancumer Hurtado, 
+ * 				 Jacob Gorham, 
+ * 				 Mubarak Alrashdi,
+ * 				 Luis Agramonte Peralta
+ * Course: CS 2430-502, Fall 2026
+ * Project: Programming Project 4
+ * 
+ */
+
+public enum JailStrategy {
+	/**
+	 * Pay or use card immediately to exit Jail at the start of the turn.
+	 */
+	STRATEGY_A_IMMEDIATE_EXIT,
+	
+	/**
+	 * Attempts to roll doubles for up to 3 turns; exit on the 4th turn if unsuccessful.
+	 */
+    STRATEGY_B_TRY_FOR_DOUBLES
+}
