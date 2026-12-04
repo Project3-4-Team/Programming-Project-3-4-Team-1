@@ -1,0 +1,68 @@
+/** 
+ * Creates a class for a 40-square monopoly board (2018 Version)  
+ * 
+ * Team Name: Team 1
+ * Team Members: Moriancumer Hurtado, 
+ * 				 Jacob Gorham, 
+ * 				 Mubarak Alrashdi,
+ * 				 Luis Agramonte Peralta
+ * Course: CS 2430-502, Fall 2026
+ * Project: Programming Project 4
+ * 
+ */
+
+public class MonopolyBoard {
+	
+	/**
+	 * Creates and initializes all 40 BoardSquare instances in a normal monopoly board (2018 Version) .
+	 * 
+	 * @return a 40-element array of BoardSquare objects ((index 0–39)
+	 */
+	
+	public static BoardSquare[] createBoard() {
+		BoardSquare[] board = new BoardSquare[40];
+		
+		board[0] = new BoardSquare(0, "Go", SquareType.GO);
+		board[1] = new BoardSquare(1, "Mediterranean Avenue", SquareType.PROPERTY);
+		board[2] = new BoardSquare(2, "Community Chest", SquareType.COMMUNITY_CHEST);
+		board[3] = new BoardSquare(3, "Baltic Avenue", SquareType.PROPERTY);
+		board[4] = new BoardSquare(4, "Income Tax", SquareType.TAX);
+		board[5] = new BoardSquare(5, "Reading Railroad", SquareType.RAILROAD);
+		board[6] = new BoardSquare(6, "Oriental Avenue", SquareType.PROPERTY);
+		board[7] = new BoardSquare(7, "Chance", SquareType.CHANCE);
+		board[8] = new BoardSquare(8, "Vermont Avenue", SquareType.PROPERTY);
+		board[9] = new BoardSquare(9, "Connecticut Avenue", SquareType.PROPERTY);
+		board[10] = new BoardSquare(10, "In Jail / Just Visiting", SquareType.JAIL);
+		board[11] = new BoardSquare(11, "St. Charles Place", SquareType.PROPERTY);
+		board[12] = new BoardSquare(12, "Electric Company", SquareType.UTILITY);
+        board[13] = new BoardSquare(13, "States Avenue", SquareType.PROPERTY);
+        board[14] = new BoardSquare(14, "Virginia Avenue", SquareType.PROPERTY);
+        board[15] = new BoardSquare(15, "Pennsylvania Railroad", SquareType.RAILROAD);
+        board[16] = new BoardSquare(16, "St. James Place", SquareType.PROPERTY);
+        board[17] = new BoardSquare(17, "Community Chest", SquareType.COMMUNITY_CHEST);
+        board[18] = new BoardSquare(18, "Tennessee Avenue", SquareType.PROPERTY);
+        board[19] = new BoardSquare(19, "New York Avenue", SquareType.PROPERTY);
+        board[20] = new BoardSquare(20, "Free Parking", SquareType.FREE_PARKING);
+        board[21] = new BoardSquare(21, "Kentucky Avenue", SquareType.PROPERTY);
+        board[22] = new BoardSquare(22, "Chance", SquareType.CHANCE);
+        board[23] = new BoardSquare(23, "Indiana Avenue", SquareType.PROPERTY);
+        board[24] = new BoardSquare(24, "Illinois Avenue", SquareType.PROPERTY);
+        board[25] = new BoardSquare(25, "B. & O. Railroad", SquareType.RAILROAD);
+        board[26] = new BoardSquare(26, "Atlantic Avenue", SquareType.PROPERTY);
+        board[27] = new BoardSquare(27, "Ventnor Avenue", SquareType.PROPERTY);
+        board[28] = new BoardSquare(28, "Water Works", SquareType.UTILITY);
+        board[29] = new BoardSquare(29, "Marvin Gardens", SquareType.PROPERTY);
+        board[30] = new BoardSquare(30, "Go To Jail", SquareType.GO_TO_JAIL);
+        board[31] = new BoardSquare(31, "Pacific Avenue", SquareType.PROPERTY);
+        board[32] = new BoardSquare(32, "North Carolina Avenue", SquareType.PROPERTY);
+        board[33] = new BoardSquare(33, "Community Chest", SquareType.COMMUNITY_CHEST);
+        board[34] = new BoardSquare(34, "Pennsylvania Avenue", SquareType.PROPERTY);
+        board[35] = new BoardSquare(35, "Short Line", SquareType.RAILROAD);
+        board[36] = new BoardSquare(36, "Chance", SquareType.CHANCE);
+        board[37] = new BoardSquare(37, "Park Place", SquareType.PROPERTY);
+        board[38] = new BoardSquare(38, "Luxury Tax", SquareType.TAX);
+        board[39] = new BoardSquare(39, "Boardwalk", SquareType.PROPERTY);	
+		
+		return board;		
+	}
+}
