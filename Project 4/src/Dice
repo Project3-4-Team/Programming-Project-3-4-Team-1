@@ -1,0 +1,85 @@
+import java.util.Random;
+
+/** 
+ * Models a rolling pair of 6 sided dice using a 
+ * a Random generator. 
+ * 
+ * Team Name: Team 1
+ * Team Members: Moriancumer Hurtado (primary author), 
+ * 				 Jacob Gorham, 
+ * 				 Mubarak Alrashdi,
+ * 				 Luis Agramonte Peralta
+ * Course: CS 2430-502, Fall 2026
+ * Project: Programming Project 4
+ * 
+ */
+public class Dice {
+    private final Random random;
+
+    /**
+     * Creates a class of two dices. 
+     * 
+     */
+    public static class DiceRoll {
+        private final int die1;
+        private final int die2;
+
+        /**
+         * Creates a DiceRoll with the (1 to 6) face values 
+         * 
+         * @param die1		the value rolled on the first die (1 to 6)
+         * @param die2		the value rolled on the second die (1 to 6)
+         */
+        public DiceRoll(int die1, int die2) {
+            this.die1 = die1;
+            this.die2 = die2;
+            
+        }
+
+        public int getDie1() {
+            return die1;
+        }
+
+        public int getDie2() {
+            return die2;
+        }
+
+        /**
+         * Returns the combined value of the two dice.
+         * 
+         * @return the sum of die1 and die2 (2 to 12)
+         */
+        public int total() {
+            return die1 + die2;
+        }
+
+        /**
+         * Returns true if both dices are the same. (rolling a double) 
+         * 
+         * @return true if die1 equals die2; false otherwise 
+         */
+        public boolean isDouble() {
+            return die1 == die2;
+        }
+    }
+
+    /**
+     * Constructs the Dice roller using a Random generator
+     * 
+     * @param random	the Random instance used to generate the die roll. 
+     */
+    public Dice(Random random) {
+        this.random = random;
+    }
+
+    /**
+     * Rolls the two 6-sided dices and give the resulting DiceRoll
+     * 
+     * @return	the DiceRoll containing both die values
+     */
+    public DiceRoll roll() {
+        int die1 = random.nextInt(6) + 1;
+        int die2 = random.nextInt(6) + 1;
+        return new DiceRoll(die1, die2);
+    }
+}
