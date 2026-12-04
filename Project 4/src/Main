@@ -1,0 +1,65 @@
+import java.util.Arrays;
+import java.util.Comparator;
+
+/** 
+ * 
+ * Team Name: Team 1
+ * Team Members: Moriancumer Hurtado  , 
+ * 				 Jacob Gorham, 
+ * 				 Mubarak Alrashdi,
+ * 				 Luis Agramonte Peralta
+ * Course: CS 2430-502, Fall 2026
+ * Project: Programming Project 4
+ * 
+ */
+
+public class Main {
+
+	public static void main(String[] args) {
+		
+		int turns = 100000;
+        long seed = 1L;
+
+        System.out.println("=== STRATEGY A: IMMEDIATE EXIT ===");
+        runsTheSimulationsAndPrints(JailStrategy.STRATEGY_A_IMMEDIATE_EXIT, turns, seed);
+
+        System.out.println("\n=== STRATEGY B: TRY FOR DOUBLES ===");
+        runsTheSimulationsAndPrints(JailStrategy.STRATEGY_B_TRY_FOR_DOUBLES, turns, seed);
+    }
+
+    private static void runsTheSimulationsAndPrints(JailStrategy strategy, int turns, long seed) {
+        MonopolySimulation simulation = new MonopolySimulation(strategy, seed);
+
+        for (int i = 0; i < turns; i++) {
+        	simulation.playTurn();
+        }
+
+        BoardSquare[] board = simulation.getBoard();
+
+        long totalLandings = 0;
+        for (BoardSquare b : board) {
+            totalLandings += b.getLandingCount();
+        }
+
+        System.out.println("Total Turns (n): " + simulation.getTotalMoves());
+        System.out.println("Total Landings:  " + totalLandings);
+        System.out.println("Go To Jail (30): " + board[30].getLandingCount() + " (should be 0)");
+        System.out.println("\nTop 10 Most-Landed-On Squares:");
+
+        BoardSquare[] sorted = Arrays.copyOf(board, board.length);
+        Arrays.sort(sorted, new Comparator<BoardSquare>() {
+            @Override
+            public int compare(BoardSquare a, BoardSquare b) {
+                return Integer.compare(b.getLandingCount(), a.getLandingCount());
+            }
+        });
+
+        for (int i = 0; i < 10; i++) {
+            BoardSquare square = sorted[i];
+            double turnPercentage = (square.getLandingCount() * 100.0) / turns;
+            System.out.printf("%2d. %-22s (Idx %2d) -> %,7d landings (%.2f%% of turns)%n",
+                    (i + 1), square.getName(), square.getIndex(), square.getLandingCount(), turnPercentage);
+        }
+    }
+
+}
