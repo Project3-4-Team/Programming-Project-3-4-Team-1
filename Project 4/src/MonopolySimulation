@@ -1,0 +1,255 @@
+import java.util.Random;
+
+/** 
+ * Simulates the movements of a single-player game of monopoly around the board. 
+ * Tracks the frequencies of which squares are landed using the Two Jail-Exit Strategies.
+ * Uses dices, Chance cards, Community Chest cards, and doubles rules from a monopoly game (2018 Version).   
+ * 
+ * Team Name: Team 1
+ * Team Members: Moriancumer Hurtado (primary author), 
+ * 				 Jacob Gorham, 
+ * 				 Mubarak Alrashdi,
+ * 				 Luis Agramonte Peralta
+ * Course: CS 2430-502, Fall 2026
+ * Project: Programming Project 4
+ */
+
+public class MonopolySimulation {
+	
+	private BoardSquare[] board; 
+	private CardDeck chanceCardsDeck;
+	private CardDeck communityChestCardsDeck;
+	private Dice dice;
+	private Random random;
+	private JailStrategy strategy;
+	
+	private int totalMoves = 0;
+	private int currentPosition = 0;
+	private boolean inJail = false;
+	private int failedJailAttempts = 0;
+	
+	private boolean hasChanceJailCard = false;
+	private boolean hasChestJailCard = false;
+	
+	/**
+	 * Initializes a new Monopoly simulation with a monopoly board, shuffled card decks,
+	 * and a Random seed used to simulate randomness of the dice rolls, and card decks. 
+	 * 
+	 * @param strategy 		the Jail exit strategy to used during the simulation
+	 * @param randomNum		the seed value for the random number generator. 
+	 */
+	public MonopolySimulation(JailStrategy strategy, long randomNum) {
+		this.strategy = strategy;
+		this.random = new Random(randomNum);
+		this.dice = new Dice(this.random);
+		this.board = MonopolyBoard.createBoard();
+		this.chanceCardsDeck = new CardDeck(ChanceCards.getCards(), random);
+		this.communityChestCardsDeck = new CardDeck(CommunityChestCards.getCards(), random);	
+	}
+	
+	/**
+	 * Implements a single player turn which handles the Jail status, dice rolls, 
+	 * tracks consecutive doubles, square effects, card draws, and landing counts.  
+	 */
+	public void playTurn() {
+		totalMoves++;
+		int doubles = 0;
+		boolean turnOver = false;
+		
+		if (inJail) {
+			if (useGetOutOfJailCardIfAvailable()) {
+				inJail = false;
+				failedJailAttempts = 0;
+			} else if (strategy == JailStrategy.STRATEGY_A_IMMEDIATE_EXIT) {
+				inJail = false;
+				failedJailAttempts = 0;
+			} else if (strategy == JailStrategy.STRATEGY_B_TRY_FOR_DOUBLES 
+					&& failedJailAttempts >= 3) {
+				inJail = false;
+				failedJailAttempts = 0;
+			}
+		}
+		
+		while (!turnOver) {
+			Dice.DiceRoll roll = dice.roll();
+			boolean isDouble = roll.isDouble();
+			int rollTotal = roll.total();
+			
+			if (inJail) {
+				if (isDouble) {
+					inJail = false;
+					failedJailAttempts = 0;
+					currentPosition = (10 + rollTotal) % 40;
+					applySquareEffects(); 
+				} else {
+					failedJailAttempts++;
+				}
+				board[currentPosition].recordLanding();
+				return;
+			}
+			
+			if (isDouble) {
+				doubles++;
+				if (doubles == 3) {
+					sendToJail();
+					board[currentPosition].recordLanding();
+					return;
+				}	
+			}
+			
+			currentPosition = (currentPosition + rollTotal) % 40;
+			applySquareEffects();
+			board[currentPosition].recordLanding();
+			
+			if (!isDouble || inJail) {
+				turnOver = true;
+			}
+		}
+	}
+	
+	/**
+	 * Returns the total number of turns simulated.
+	 * 
+	 * @return the cumulative turn count
+	 */
+	public int getTotalMoves() {
+		return totalMoves;
+		
+	}
+	
+	/**
+	 * Returns the Monopoly board array with landing statistics.
+	 * 
+	 * @return the Monopoly board array
+	 */
+	public BoardSquare[] getBoard() {
+		return board;
+		
+	}
+	
+	/**
+	 * Checks whether the player has a ""Get Out of Jail Free" card.
+	 * And if available, is used and returns it to the discard pile. 
+	 * 
+	 * @return true if a card was used to exit Jail; false otherwise
+	 */
+	private boolean useGetOutOfJailCardIfAvailable() {
+		if (hasChanceJailCard) {
+			hasChanceJailCard = false;
+			chanceCardsDeck.returnCard("Get Out of Jail Free");
+			return true;
+		}
+		if (hasChestJailCard) {
+			hasChestJailCard = false;
+			communityChestCardsDeck.returnCard("Get Out of Jail Free");
+			return true;
+		}
+		return false;
+	}
+	
+	/**
+	 * Applies the square effect (Go To Jail, pick a Chance, or Community Chest) 
+	 * on the landed square. 
+	 */
+	private void applySquareEffects() {
+		BoardSquare landedSquare = board[currentPosition];
+		
+		if (landedSquare.getType() == SquareType.GO_TO_JAIL) {
+			sendToJail();
+		} else if (landedSquare.getType() == SquareType.CHANCE) {
+			String card = chanceCardsDeck.draw();
+			applyCardEffect(card, true);
+		} else if (landedSquare.getType() == SquareType.COMMUNITY_CHEST) {
+			String card = communityChestCardsDeck.draw();
+			applyCardEffect(card, false);
+		}
+		
+	}
+	
+	/**
+	 * Applies the Card Effect based on the card drawn. 
+	 * 
+	 * @param card 				the text of the drawn card
+	 * @param isChanceCard		true if drawn from Chance; false if from Community Chest
+	 */
+	private void applyCardEffect(String card, boolean isChanceCard) {
+		switch (card) {
+		case "Get Out of Jail Free":
+			if (isChanceCard) {
+				hasChanceJailCard = true;
+			} else {
+				hasChestJailCard = true;
+			}
+			break;
+		case "Advance to Go":
+			currentPosition = 0;
+			break;
+		case "Advance to Illinois Avenue":
+			currentPosition = 24;
+			break;
+		case "Advance to St. Charles Place":
+			currentPosition = 11;
+			break;
+		case "Advance to Boardwalk":
+			currentPosition = 39;
+			break;
+		case "Take a trip to Reading Railroad":
+			currentPosition = 5;
+			break;
+		case "Advance to nearest Railroad":
+			currentPosition = getNearestRailroad(currentPosition);
+			break;
+		case "Advance to nearest Utility":
+			currentPosition = getNearestUtility(currentPosition);
+			break;
+		case "Go Back 3 Spaces":
+			currentPosition = (currentPosition - 3 + 40) % 40;
+		    applySquareEffects(); 
+		    break;
+		case "Go to Jail":
+			sendToJail();
+			break;
+		default:
+			break;	
+		}
+	}
+	
+	/**
+	 * Sends the player to Jail (index 10) and resets the failedJailAttempts tracker.
+	 * 
+	 */
+	private void sendToJail() {
+		currentPosition = 10;
+		inJail = true;
+		failedJailAttempts = 0;
+	}
+	
+	/**
+	 * Finds the index of the nearest Railroad square
+	 * 
+	 * @param position 	the player's current board index
+	 * @return			the index of the nearest Railroad square 
+	 */
+	private int getNearestRailroad(int position) {
+		if (position < 5 || position >= 35)
+			return 5;
+		if (position < 15)
+			return 15;
+		if (position < 25)
+			return 25;
+		return 35;
+
+	}
+	
+	/**
+	 * Finds the index of the nearest Utility square
+	 * 
+	 * @param position		the player's current board index
+	 * @return				the index of the nearest Utility square
+	 */
+	private int getNearestUtility(int position) {
+		if (position >= 12 && position < 28)
+			return 28;
+		return 12;
+	}	
+}
