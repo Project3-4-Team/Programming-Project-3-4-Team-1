@@ -1,0 +1,46 @@
+/** 
+ * Provides a list of all Monopoly Chance Cards (2018 Version) 
+ * 
+ * Team Name: Team 1
+ * Team Members: Moriancumer Hurtado, 
+ * 				 Jacob Gorham, 
+ * 				 Mubarak Alrashdi,
+ * 				 Luis Agramonte Peralta
+ * Course: CS 2430-502, Fall 2026
+ * Project: Programming Project 4
+ * 
+ */
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+public class ChanceCards {
+	
+	private static final List<String> Cards = Collections.unmodifiableList(Arrays.asList(
+	        "Advance to Boardwalk",
+	        "Advance to Go",
+	        "Advance to Illinois Avenue",
+	        "Advance to St. Charles Place",
+	        "Advance to nearest Railroad",
+	        "Advance to nearest Railroad",
+	        "Advance to nearest Utility",
+	        "Bank pays you dividend of $50",
+	        "Get Out of Jail Free",
+	        "Go Back 3 Spaces",
+	        "Go to Jail",
+	        "Make general repairs on all your property",
+	        "Speeding fine $15",
+	        "Take a trip to Reading Railroad",
+	        "You have been elected Chairman of the Board",
+	        "Your building loan matures"
+	    ));
+	
+	/**
+	 * Returns a list of all Monopoly Chance Cards (2018 Version)
+	 * 
+	 * @return	the list of Chance card as strings.
+	 */
+	public static List<String> getCards(){
+		return Cards;
+	}
+}
