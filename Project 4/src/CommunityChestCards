@@ -1,0 +1,47 @@
+/** 
+ * Provides a list of all Monopoly Community Chest Cards (2018 Version) 
+ * 
+ * Team Name: Team 1
+ * Team Members: Moriancumer Hurtado, 
+ * 				 Jacob Gorham, 
+ * 				 Mubarak Alrashdi,
+ * 				 Luis Agramonte Peralta
+ * Course: CS 2430-502, Fall 2026
+ * Project: Programming Project 4
+ * 
+ */
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+public class CommunityChestCards {
+	private static final List<String> Cards = Collections.unmodifiableList(Arrays.asList(
+			
+			"Advance to Go",
+	        "Bank error in your favor",
+	        "Doctor's fee",
+	        "From sale of stock you get $50",
+	        "Get Out of Jail Free",
+	        "Go to Jail",
+	        "Holiday fund matures",
+	        "Income tax refund",
+	        "It is your birthday",
+	        "Life insurance matures",
+	        "Pay hospital fees of $100",
+	        "Pay school fees of $50",
+	        "Receive $25 consultancy fee",
+	        "You are assessed for street repair",
+	        "You have won second prize in a beauty contest",
+	        "You inherit $100"
+	    ));
+	
+	/**
+	 * Returns a list of all Monopoly Community Chest Cards (2018 Version)
+	 * 
+	 * @return	the list of Community Chest cards as strings.
+	 */
+	public static List<String> getCards(){
+		return Cards;
+	}
+}
