@@ -16,33 +16,43 @@ To accomplish this, we used an object-oriented approach by creating distinct cla
 
 # Class breakdown
 **Main**
+
 *Method* 
 
 **MonopolySimulation**
+
 *Method* 
 
 **MonopolyBoard**
+
 *Method* 
 
 **BoardSquare**
+
 *Method* 
 
 **SquareType**
+
 *Method* 
 
 **CardDeck**
+
 *Method* 
 
 **ChanceCards**
+
 *Method* 
 
 **CommunityChestCards**
+
 *Method* 
 
 **Dice**
+
 *Method* 
 
 **JailStrategy**
+
 *Method* 
 
 
