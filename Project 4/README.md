@@ -17,53 +17,86 @@ To accomplish this, we used an object-oriented approach by creating distinct cla
 # Class breakdown
 **Main**
 
-*Method* 
+    Test driver for MonopolySimulation using BatchSimulator and RunSummary to run and output the simulations.
+
+
+**BatchSimulator**
+
+    Runs 10 independent simulations and collects landing counts for each after the following turn counts:
+    
+    n = 1,000 turns
+    
+    n = 10,000 turns
+    
+    n = 100,000 turns
+    
+    n = 1,000,000 turns
+
+
+**RunSummary**
+
+    Creates a summary of the top 3–5 most-landed-on squares for each strategy, 
+    shows whether Strategy A and Strategy B appear to converge to the same distribution at n = 1,000,000, 
+    and highlights any obvious anomalies.
+
 
 **MonopolySimulation**
 
-*Method* 
+    Simulates the movements of a single-player game of monopoly around the board. 
+    Tracks the frequencies of which squares are landed using the Two Jail-Exit Strategies.
+    Uses dices, Chance cards, Community Chest cards, and doubles rules from a monopoly game (2018 Version).   
+
+
 
 **MonopolyBoard**
 
-*Method* 
+    Creates a class for a 40-square monopoly board (2018 Version)  
+
+
 
 **BoardSquare**
 
-*Method* 
+    Stores a Monopoly square and counts its landings.
+
+
 
 **SquareType**
 
-*Method* 
+    Defines the square categories used by the Monopoly board.
+
 
 **CardDeck**
 
-*Method* 
+    Manages the draw and discard piles for a Chance or Community Chest deck.
+
 
 **ChanceCards**
 
-*Method* 
+    Provides a list of all Monopoly Chance Cards (2018 Version) 
+
 
 **CommunityChestCards**
 
-*Method* 
+    Provides a list of all Monopoly Community Chest Cards (2018 Version) 
 
 **Dice**
 
-*Method* 
+    Models a rolling pair of 6 sided dice using a 
+    a Random generator. 
+
 
 **JailStrategy**
 
-*Method* 
+  Defines the strategies a player can use to exit Jail in the Monopoly simulation
 
 
 # Run instructions (need to update)
 With all java files imported into your IDE
 
-- Make sure all classes are within the setOperations package
+- Make sure all classes are within the Project 4 package
 - Open class Main
 - Run the main method
 - This should output
-  - the Universal Set,
-  - the ordinary sets (including their bits, elements, and operation results),
-  - the multisets (including their elements, multiplicity counts, and operation results),
-  - and the fuzzy sets (including their membership degrees and operation results).
+  - Trial runs for strategy A and B
+  - A summnery of the top 3–5 most-landed-on squares for each strategy
+  - 80 total datasets (40 for Strategy A, 40 for Strategy B)
