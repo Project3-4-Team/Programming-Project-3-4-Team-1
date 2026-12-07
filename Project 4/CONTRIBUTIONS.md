@@ -47,11 +47,33 @@ Project 4/README.md started by Mori 11/28/26
 
 CONTRIBUTIONS.MD started by Mori 11/28/26
 
-Project 4/Docs/cs2430_proj_4_projectplan.xlsx uploaded by Mori
+Project 4/Docs/cs2430_proj_4_projectplan.xlsx uploaded by Mori 11/28/26
 
-Verification Plan (found in Docs/cs2430_proj_4_projectplan.xlsx) created by Jake 
+Verification Plan (found in Docs/cs2430_proj_4_projectplan.xlsx) created by Jake 11/29/26
 
+Dice.java created by Mori 12/03/26
 
+JailStrategy.java created by Mori 12/03/26
+
+MonopolySimulation created by Mori 12/03/26
+
+Monopoly.java created by Mori 12/03/26
+
+ChanceCards.java created by Mori 12/03/26
+
+CommunityChestCards by Mori 12/03/26 
+
+BoardSquare.java by Jake 12/04/26 
+
+CardDeck.java by Jake 12/04/26 
+
+BoardSquare.java by Jake 12/04/26 
+
+Main.java created by Mori 12/04/26
+
+Verification tests (Project 4/test/MonopolyTest.java) created by Jake 12/04/26
+
+test-results.md Created by Jake 12/04/26 
 
 
 
