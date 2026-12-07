@@ -75,6 +75,19 @@ Verification tests (Project 4/test/MonopolyTest.java) created by Jake 12/04/26
 
 test-results.md Created by Jake 12/04/26 
 
+Created RunSummary.java by Luis 12/06/26
+
+Created BatchSimulator.java by Luis 12/06/2
+
+Updated Main.java by Luis 12/06/26
+
+Updated the Projects Plan (Docs/cs2430_proj_4_projectplan_updated.xlsx) by Mori 12/06/26
+
+Updated the README.md by Mori 12/06/26
+
+Updated CONTRIBUTIONS.md by Mori 12/06/26
+
+
 
 
 
