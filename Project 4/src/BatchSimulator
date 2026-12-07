@@ -1,0 +1,173 @@
+
+import java.io.File;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+/** 
+ * 
+ * Team Name: Team 1
+ * Team Members: Moriancumer Hurtado  , 
+ * 				 Jacob Gorham, 
+ * 				 Mubarak Alrashdi,
+ * 				 Luis Agramonte Peralta
+ * Course: CS 2430-502, Fall 2026
+ * Project: Programming Project 4
+ * 
+ */
+public class BatchSimulator {
+	
+	// number of 
+	public static final int[] N_VALUES = {1000, 10000, 100000, 1000000};
+	public static final int RUNS = 10;
+	public static final int SQUARES = 40;
+	
+	private String[] names = new String[SQUARES];
+
+	
+	private int[][][] countsA = new int[RUNS][N_VALUES.length][SQUARES];
+	private int[][][] countsB = new int[RUNS][N_VALUES.length][SQUARES];
+	
+	
+	public void runAll() throws IOException {
+		new File("output").mkdirs();
+		
+		runStrategy(JailStrategy.STRATEGY_A_IMMEDIATE_EXIT, countsA, "A");
+		runStrategy(JailStrategy.STRATEGY_B_TRY_FOR_DOUBLES, countsB, "B");
+		
+		writeAllDatasetsFile();
+		System.out.println("All datasets were saved in the ouput folder.\n");
+	}
+
+
+	private void runStrategy(JailStrategy strategy, int[][][] counts, String label) throws IOException {
+		System.out.println("Running 10 simulations for Strategy " + label + "...");
+		
+		for(int r = 0; r < RUNS; r++) {
+			
+			long seed = 1000 * (r + 1);
+			if(label.equals("B")) {
+				seed = seed + 1;
+			}
+			
+			MonopolySimulation sim = new MonopolySimulation(strategy, seed);
+			BoardSquare[] board = sim.getBoard();
+			int nIndex = 0;
+			
+			for (int turn = 1; turn <= 1000000; turn++) {
+				sim.playTurn();
+				
+				if (turn == N_VALUES[nIndex]) {
+					for (int sq = 0; sq < SQUARES; sq++) {
+						counts[r][nIndex][sq] = board[sq].getLandingCount();
+						names[sq] = board[sq].getName();
+					}
+					
+					nIndex++;
+				}
+			}
+		
+			
+			for(int i = 0; i < N_VALUES.length; i++) {
+				writeDatasetFile(counts, label, r, i);
+			}
+			
+		}
+			
+			for(int i = 0; i < N_VALUES.length; i++) {
+				printTable(counts, label, 0, i);
+			}
+		
+		
+		
+		
+		
+	}
+
+
+	private void printTable(int[][][] counts, String label, int r, int nIndex) {
+		int n = N_VALUES[nIndex];
+		System.out.println();
+		System.out.println("Strategy" + label + " - Run " + (r + 1) + " - n = " + n);
+		System.out.println("Sq  Name               Count    Percent");
+		System.out.println("--  ------------------ ------   --------");
+		
+		for(int sq = 0; sq < SQUARES; sq++) {
+			int count = counts[r][nIndex][sq];
+			System.out.printf("%2d %-25s  %7d %6.3f%%%n", sq, names[sq], count, percent(count, n));
+		}
+		
+	}
+
+
+	public static double percent(int count, int n) {
+		return count * 100.0 / n;
+	}
+
+
+	private void writeDatasetFile(int[][][] counts, String label, int r, int nIndex) throws IOException{
+		int n = N_VALUES[nIndex];
+		String fileName = "output/Strategy" + label + "_run" + (r + 1) + "_n" + n + ".csv";
+		
+		PrintWriter out = new PrintWriter(fileName);
+		out.println("Square,name,count,percent");
+		for(int sq = 0; sq < SQUARES; sq++) {
+			int count = counts[r][nIndex][sq];
+			out.println(sq + ",\"" + names[sq] + "\"," + count + "," + percent(count, n));
+		}
+		out.close();
+	}
+	
+	private void writeAllDatasetsFile() throws IOException {
+		PrintWriter out = new PrintWriter("output/all_datasets.csv");
+		out.println("strategy,run,n,square,name,count,percent");
+		
+		for(int r = 0; r < RUNS; r++) {
+			for(int i = 0; i < N_VALUES.length; i++) {
+				for(int sq = 0; sq < SQUARES; sq++) {
+					int a = countsA[r][i][sq];
+					int b = countsB[r][i][sq];
+					int n = N_VALUES[i];
+					
+					out.println("A," + (r + 1) + "," + n + "," + sq + ",\"" + names[sq] + "\"," + a + "," + percent(a, n));
+					
+					out.println("B," + (r + 1) + "," + n + "," + sq + ",\"" + names[sq] + "\"," + b + "," + percent(b, n));
+										
+				}
+			}
+		}
+		
+		out.close();
+	}
+
+
+	public String[] getNames() {
+		return names;
+	}
+
+
+	public void setNames(String[] names) {
+		this.names = names;
+	}
+
+
+	public int[][][] getCountsA() {
+		return countsA;
+	}
+
+
+	public void setCountsA(int[][][] countsA) {
+		this.countsA = countsA;
+	}
+
+
+	public int[][][] getCountsB() {
+		return countsB;
+	}
+
+
+	public void setCountsB(int[][][] countsB) {
+		this.countsB = countsB;
+	}
+	
+	
+}
