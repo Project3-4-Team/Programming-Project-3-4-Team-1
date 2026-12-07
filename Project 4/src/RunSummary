@@ -1,0 +1,225 @@
+/** 
+ * 
+ * Team Name: Team 1
+ * Team Members: Moriancumer Hurtado  , 
+ * 				 Jacob Gorham, 
+ * 				 Mubarak Alrashdi,
+ * 				 Luis Agramonte Peralta
+ * Course: CS 2430-502, Fall 2026
+ * Project: Programming Project 4
+ * 
+ */
+public class RunSummary {
+	
+	private static final int RUNS = BatchSimulator.RUNS;
+	private static final int SQUARES = BatchSimulator.SQUARES;
+	private static final int[] N_VALUES = BatchSimulator.N_VALUES;
+	private static final int MILLION_INDEX = 3;
+	
+	private int[][][] countsA;
+	private int[][][] countsB;
+	private String[] names;
+	
+	
+	public RunSummary(BatchSimulator batch) {
+		countsA = batch.getCountsA();
+		countsB = batch.getCountsB();
+		names = batch.getNames();
+		
+	}
+	
+	/**
+	 * prints all of the summary.
+	 */
+	public void print() {
+		System.out.println("-----------------RUN SUMMARY-----------------");
+		printMostLandedonSquares(countsA, "A", 2);
+		printMostLandedonSquares(countsA, "A", 3);
+		printMostLandedonSquares(countsB, "B", 2);
+		printMostLandedonSquares(countsB, "B", 3);
+		differenceBetweenRuns(countsA, "A");
+		differenceBetweenRuns(countsB, "B");
+		compareStrategyAandB();
+		checkForProblems();
+		
+	}
+
+	private void printMostLandedonSquares(int [][][] counts, String label, int position) {
+		
+		int[] timestopFive = new int[SQUARES];
+		
+		for(int r = 0; r < RUNS; r++) {
+			
+			double[] values = new double[SQUARES];
+			for(int square = 0; square < SQUARES; square++) {
+				values[square] = counts[r][position][square];
+				
+			}
+			
+			int[] topFive = findBiggestFive(values);
+			for(int i = 0; i < 5; i++) {
+				timestopFive[topFive[i]]++;
+			}					
+		}
+		
+		System.out.println();
+		System.out.println("Top squares - Strategy " + label + " - n = " + N_VALUES[position]);
+		System.out.println("in the top 5 in at least 8 of the 10 runs");
+		
+		for(int square = 0; square < SQUARES; square++) {
+			if(timestopFive[square] >=8) {
+			System.out.printf(" %-25s in top 5 in %2d runs, average %.3f%%%n",
+					names[square], timestopFive[square], averagePercent(counts, position, square));
+			}
+		}
+	}
+
+	private double averagePercent(int[][][] counts, int position, int square) {
+		double total = 0;
+		for(int r = 0; r < RUNS; r++) {
+			total = total + BatchSimulator.percent(counts[r][position][square], N_VALUES[position]);
+		}
+		return total / RUNS;
+	}
+
+	private int[] findBiggestFive(double[] values) {
+		int[] top = new int[5];
+		boolean[] picked = new boolean[values.length];
+		
+		for(int i  = 0; i < 5; i++) {
+			int biggest = -1;
+			for(int square = 0; square < values.length; square++) {
+				if(!picked[square] && (biggest == -1 || values[square] > values[biggest])) {
+					biggest = square;
+				}
+			}
+			top[i] = biggest;
+			picked[biggest] = true;
+		}
+		
+		return top;
+	}
+	
+	
+	private void differenceBetweenRuns(int[][][] counts, String label) {
+		System.out.println();
+		System.out.println("Split between 10 runs - Strategy " + label);
+		System.out.println("     n     average split      largest split");
+		
+		for( int i = 0; i < N_VALUES.length; i++) {
+			double total = 0;
+			double biggest = 0;
+			int biggestSquare = 0;
+			
+			for(int square = 0; square < SQUARES; square++) {
+				double spreadSquare = spreadAcrossRuns(counts, i, square);
+				total = total + spreadSquare;
+				if (spreadSquare > biggest) {
+					biggest = spreadSquare;
+					biggestSquare = square;
+				}
+			}
+			
+			System.out.printf("%8d   %.3f points      %.3f points  (%s)%n",
+			N_VALUES[i], total / SQUARES, biggest, names[biggestSquare]);
+		}
+	}
+
+	private double spreadAcrossRuns(int[][][] counts, int position, int square) {
+		double high = 0;
+		double low = 100;
+		for(int r = 0; r < RUNS; r++) {
+			double percentRun = BatchSimulator.percent(counts[r][position][square], N_VALUES[position]);
+			if (percentRun > high) {
+				high = percentRun;
+			}
+			
+			if (percentRun < low) {
+				low = percentRun;
+			}
+		}
+		return high - low;
+	}
+	
+	private void compareStrategyAandB() {
+		System.out.println();
+		System.out.println("Strategy A vs Strategy B at n = 1,000,000 (average of the 10 runs)");
+		System.out.println("Sq  Name                       A avg      B avg         B - A");
+		
+		double[] difference =  new double[SQUARES];
+		double[] differenceSize = new double[SQUARES];
+		
+		for(int square = 0; square < SQUARES; square++) {
+			double a = averagePercent(countsA, MILLION_INDEX, square); 				
+			double b = averagePercent(countsB, MILLION_INDEX, square);
+			difference[square] = b - a;
+			differenceSize[square] = Math.abs(b - a);
+			System.out.printf("%2d %-25s  %6.3f%%  %6.3f%% %+.3f%n", square, names[square], a, b, difference[square]);
+			
+		}
+		
+		System.out.println();
+		System.out.println("Biggest differences between A and B:");
+		int[] topFive = findBiggestFive(differenceSize);
+		for(int i = 0; i < 5; i++) {
+			int square = topFive[i];
+			System.out.printf(" %-25s %+.3f points%n", names[square], difference[square]);
+		}
+		
+		int bigDifferences = 0;
+		for(int square = 0; square < SQUARES; square++) {
+			if (differenceSize[square] >= 0.25) {
+				bigDifferences++;
+		
+		}
+	}
+		
+		System.out.println();
+        if (bigDifferences == 0) {
+        	System.out.println("Result: A and B converge to the same distribution.");
+        } else {
+        	System.out.println("Result: A and B have the same overall shape, but " + bigDifferences 
+        			+ " square(s) differ by 0.25 points or more");
+        }
+        
+	}
+        
+        private void checkForProblems() {
+        	System.out.println();
+        	System.out.println("Anomaly check (n = 1,000,000)");
+        	boolean foundSomething = false;
+        	
+        	for(int square = 0; square < SQUARES; square++) {
+        		if(averagePercent(countsA, MILLION_INDEX, square) == 0 || averagePercent(countsB, MILLION_INDEX, square) == 0) {
+        			if (square == 30) {
+        				System.out.println("- Go To Jail is never landed on. This is expected, because the player"
+        						+ " is moved to Jail before the landing is counted.");
+        			} else {
+        				System.out.println("- " + names[square] + " is never landed on. This is NOT expected.");
+        				
+        			}
+        			foundSomething = true;
+        		}
+        		
+        		if (spreadAcrossRuns(countsA, MILLION_INDEX, square) > 0.3 || spreadAcrossRuns(countsB, MILLION_INDEX, square) > 0.3) {
+        		System.out.println("- " + names[square] + " still changes a lot between the runs");
+        		
+        		foundSomething = true;
+        		
+        	 }
+          }
+        	
+        	if (averagePercent(countsA, MILLION_INDEX, 10) > 20 || averagePercent(countsB, MILLION_INDEX, 10) > 20) {
+        		
+        		System.out.println("- Jail is over 20% of turns. The player might be getting stuck in Jail.");
+        		foundSomething = true;
+        	}
+        	
+        	if(!foundSomething) {
+        		System.out.println("- Nothing unusual found.");
+        	}
+        	System.out.println();        
+        
+       }    
+
+}
